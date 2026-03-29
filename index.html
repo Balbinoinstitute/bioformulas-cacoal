@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devolutiva — Bio Fórmulas Cacoal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ruby:   #70000E; --black:  #030303; --pearl:  #F5F4F2;
+  --gray:   #DCD7D4; --creme:  #C3B79D; --meteor: #2C2929; --mid: #7A7472;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--pearl); color: var(--black); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 15px; line-height: 1.7; }
+
+/* SYNC */
+.sync-bar { background: var(--black); padding: 8px 40px; display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--mid); letter-spacing: 0.1em; text-transform: uppercase; }
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; background: #555; flex-shrink: 0; transition: background 0.3s; }
+.sync-dot.connected { background: #7A9E7E; }
+.sync-dot.saving    { background: var(--creme); animation: pulse 0.6s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.header { background: var(--black); padding: 52px 40px 44px; }
+.header-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--creme); margin-bottom: 20px; font-weight: 400; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: clamp(30px,6vw,52px); font-weight: 400; color: var(--pearl); line-height: 1.1; }
+.header h1 em { font-style: italic; color: var(--creme); }
+.header-meta { font-size: 12px; color: var(--mid); font-weight: 300; margin-top: 16px; }
+
+.progress-section { background: var(--meteor); padding: 28px 40px 32px; }
+.progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.progress-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); font-weight: 400; }
+.progress-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; color: var(--pearl); }
+.progress-track { background: rgba(245,244,242,0.08); height: 1px; }
+.progress-fill { height: 100%; background: var(--creme); width: 0%; transition: width 0.7s cubic-bezier(0.4,0,0.2,1); }
+
+.container { max-width: 680px; margin: 0 auto; padding: 0 28px 100px; }
+.section { margin-top: 64px; }
+.section-eyebrow { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); font-weight: 400; margin-bottom: 6px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--black); margin-bottom: 24px; }
+
+.sec-prog-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.sec-prog-track { flex: 1; height: 1px; background: var(--gray); position: relative; }
+.sec-prog-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--creme); transition: width 0.5s ease; }
+.sec-prog-count { font-size: 11px; color: var(--mid); white-space: nowrap; font-weight: 400; }
+
+.checklist { list-style: none; }
+.check-item { display: flex; align-items: flex-start; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--gray); cursor: pointer; transition: all 0.2s; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-item:first-child { border-top: 1px solid var(--gray); }
+.check-box { width: 18px; height: 18px; border: 1px solid var(--gray); border-radius: 2px; flex-shrink: 0; margin-top: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.check-item.done .check-box { background: var(--meteor); border-color: var(--meteor); }
+.check-box svg { opacity: 0; transform: scale(0.4); transition: all 0.2s; }
+.check-item.done .check-box svg { opacity: 1; transform: scale(1); }
+.check-content { flex: 1; }
+.check-text { font-size: 14px; color: var(--black); line-height: 1.6; font-weight: 300; transition: color 0.2s; }
+.check-item.done .check-text { color: var(--mid); text-decoration: line-through; }
+.check-tag { display: inline-block; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; padding: 3px 9px; border-radius: 2px; margin-top: 8px; }
+.tag-acao    { background: var(--gray); color: var(--meteor); }
+.tag-critica { background: rgba(112,0,14,0.08); color: var(--ruby); }
+.tag-sistema { background: rgba(195,183,157,0.2); color: #5a4f3e; }
+.tag-posicao { background: rgba(44,41,41,0.07); color: var(--meteor); }
+
+.crencas-list { display: flex; flex-direction: column; }
+.crenca-item { padding: 28px 0; border-bottom: 1px solid var(--gray); }
+.crenca-item:first-child { border-top: 1px solid var(--gray); }
+.crenca-belief { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: var(--ruby); margin-bottom: 10px; line-height: 1.4; }
+.crenca-reframe { font-size: 13.5px; color: var(--meteor); font-weight: 300; line-height: 1.7; }
+
+.quote-block { margin-top: 64px; padding: 40px 0; border-top: 1px solid var(--gray); border-bottom: 1px solid var(--gray); }
+.quote-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(17px,3vw,21px); color: var(--black); line-height: 1.55; margin-bottom: 16px; }
+.quote-attr { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+
+.next-section { margin-top: 64px; }
+.next-item { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--gray); font-size: 13.5px; font-weight: 300; color: var(--black); line-height: 1.6; }
+.next-item:first-of-type { border-top: 1px solid var(--gray); }
+.next-who { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; white-space: nowrap; padding-top: 4px; flex-shrink: 0; width: 64px; }
+.who-livia { color: var(--ruby); }
+.who-bio   { color: var(--meteor); }
+
+.celebration { margin-top: 64px; text-align: center; padding: 48px 0; display: none; border-top: 1px solid var(--gray); }
+.celebration.show { display: block; animation: fadeUp 0.5s ease forwards; }
+.celebration h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+.celebration p { font-size: 13px; color: var(--mid); font-weight: 300; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.reset-btn { display: block; margin: 40px auto 0; padding: 10px 28px; background: transparent; border: 1px solid var(--gray); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); cursor: pointer; transition: all 0.2s; font-weight: 400; }
+.reset-btn:hover { border-color: var(--black); color: var(--black); }
+
+@media(max-width:500px){ .header,.progress-section,.sync-bar{padding-left:20px;padding-right:20px;} .container{padding:0 20px 80px;} }
+</style>
+</head>
+<body>
+
+<div class="sync-bar">
+  <div class="sync-dot" id="syncDot"></div>
+  <span id="syncStatus">Conectando...</span>
+</div>
+
+<div class="header">
+  <div class="header-eyebrow">Devolutiva · 26 de março de 2026</div>
+  <h1>Bio Fórmulas<br><em>Cacoal</em></h1>
+  <div class="header-meta">Regi & Thaís · Mentoria Livia Cristina Balbino de Sousa Leal</div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-top">
+    <span class="progress-label">Progresso das ações</span>
+    <span class="progress-num" id="globalPct">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="globalFill"></div></div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-eyebrow">Engrenagem 1</div>
+    <div class="section-title">Canal Médico Ativo</div>
+    <div class="sec-prog-row"><div class="sec-prog-track"><div class="sec-prog-fill" id="fill-1" style="width:0%"></div></div><span class="sec-prog-count" id="count-1">0 / 7</span></div>
+    <ul class="checklist" data-section="1">
+      <li class="check-item" data-id="1-1" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Mapear todos os médicos da cidade por especialidade — dermatologia, ginecologia, nutrologia, pediatria, homeopatia e odontologia estética</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="1-2" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar apresentação técnica para as visitas — diferenciais da farmácia, tempo de entrega e especialidades. Sem abordagem comercial</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="1-3" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Fazer uma visita teste com a Cara acompanhada de uma das sócias para calibrar a abordagem antes de ir sozinha</div><span class="check-tag tag-critica">Prioritário</span></div></li>
+      <li class="check-item" data-id="1-4" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Incluir dentistas e biomédicos estéticos no mapeamento — alto potencial de ticket médio via personalização</div><span class="check-tag tag-posicao">Posicionamento</span></div></li>
+      <li class="check-item" data-id="1-5" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Definir régua de relacionamento com médicos parceiros — mimos, novidades de fórmulas e informações técnicas periódicas</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+      <li class="check-item" data-id="1-6" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Ao final de cada visita, sair sempre com uma data ou compromisso concreto assumido pelo profissional</div><span class="check-tag tag-critica">Prioritário</span></div></li>
+      <li class="check-item" data-id="1-7" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Levantar o percentual que a parceria com a clínica representa no faturamento total — dependência ou parceria sustentável</div><span class="check-tag tag-critica">Prioritário</span></div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Engrenagem 2</div>
+    <div class="section-title">Geração de Demanda Própria</div>
+    <div class="sec-prog-row"><div class="sec-prog-track"><div class="sec-prog-fill" id="fill-2" style="width:0%"></div></div><span class="sec-prog-count" id="count-2">0 / 6</span></div>
+    <ul class="checklist" data-section="2">
+      <li class="check-item" data-id="2-1" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar estratégia de Instagram com posicionamento técnico — quadros com indicações de fórmulas por necessidade</div><span class="check-tag tag-posicao">Posicionamento</span></div></li>
+      <li class="check-item" data-id="2-2" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Gravar vídeos do processo de manipulação — posicionar como premium e gerar desejo antes do cliente chegar</div><span class="check-tag tag-posicao">Posicionamento</span></div></li>
+      <li class="check-item" data-id="2-3" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Fazer apresentações em clínicas de estética com brinde + coleta de dados dos leads presentes</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="2-4" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Intensificar presença nas corridas de rua com brindes de suplementos — nicho com perfil natural de cliente da farmácia</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="2-5" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar camisa social para Regi e Thaís + camisetas para nutricionistas e personal trainers com logotipo e frase nas costas</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="2-6" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Ser proativa com fornecedores como Vitafor para conseguir brindes que apoiem ações de captação</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Engrenagem 3</div>
+    <div class="section-title">Retenção e Follow-up</div>
+    <div class="sec-prog-row"><div class="sec-prog-track"><div class="sec-prog-fill" id="fill-3" style="width:0%"></div></div><span class="sec-prog-count" id="count-3">0 / 6</span></div>
+    <ul class="checklist" data-section="3">
+      <li class="check-item" data-id="3-1" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Meta diária de 20 follow-ups com clientes que não fecharam orçamento — treinar Rafa para executar nos momentos de baixa produção</div><span class="check-tag tag-critica">Prioritário</span></div></li>
+      <li class="check-item" data-id="3-2" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar sequência de mensagens para as primeiras 72 horas após o orçamento — postura de quem está fazendo um favor, não cobrando</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+      <li class="check-item" data-id="3-3" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Ativar aviso de receitas vencendo via CRM — recompra de lead quente exige menos esforço que captação nova</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+      <li class="check-item" data-id="3-4" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Cashback interno + bônus na recompra (ex: 10 comprimidos ou 1/3 do tratamento por conta da farmácia)</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="3-5" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Ativar Google Meu Negócio com estratégia de avaliações — incentivo para clientes avaliarem, como um bombom no balcão</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="3-6" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar evento de ativação para a base — dinâmica de desconto surpresa para gerar movimento e recompra imediata</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Estrutura interna</div>
+    <div class="section-title">Processos e Equipe</div>
+    <div class="sec-prog-row"><div class="sec-prog-track"><div class="sec-prog-fill" id="fill-4" style="width:0%"></div></div><span class="sec-prog-count" id="count-4">0 / 5</span></div>
+    <ul class="checklist" data-section="4">
+      <li class="check-item" data-id="4-1" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Documentar rotinas de trabalho de Regi e Thaís e enviar à Livia — base para o relatório de processos e calendário de 90 dias</div><span class="check-tag tag-critica">Prioritário</span></div></li>
+      <li class="check-item" data-id="4-2" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Estipular horário fixo para produção e liberar o restante para atendimento e vendas — a venda é sempre a primeira prioridade</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+      <li class="check-item" data-id="4-3" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Treinar todas as funcionárias no sistema e em vendas básicas para cobrirem o atendimento em momentos de pico</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+      <li class="check-item" data-id="4-4" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Criar quadro branco com termômetro de bonificação para a equipe — metas visíveis com recompensas concretas</div><span class="check-tag tag-acao">Ação imediata</span></div></li>
+      <li class="check-item" data-id="4-5" onclick="toggle(this)"><div class="check-box"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.8 6.5L9 1" stroke="#F5F4F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-content"><div class="check-text">Avaliar contratação de nova colaboradora e remanejamento da Karen para o atendimento antes da saída dela</div><span class="check-tag tag-sistema">Sistema</span></div></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-eyebrow">Mudança de postura</div>
+    <div class="section-title">Crenças a Quebrar</div>
+    <div class="crencas-list">
+      <div class="crenca-item"><div class="crenca-belief">"A qualidade se vende sozinha."</div><div class="crenca-reframe">Venda é ação. Verbalizar os benefícios é tão parte do negócio quanto a qualidade da fórmula. Quem espera o cliente reconhecer o valor sozinho está perdendo dinheiro todos os dias.</div></div>
+      <div class="crenca-item"><div class="crenca-belief">"Fazer follow-up é incomodar o cliente."</div><div class="crenca-reframe">É comum não atenderem a primeira ligação. Contato persistente nas primeiras 72 horas é uma gentileza, não pressão. A farmácia está fazendo um favor ao lembrar o cliente do que ele precisa.</div></div>
+      <div class="crenca-item"><div class="crenca-belief">"O crescimento vai chegar com o tempo."</div><div class="crenca-reframe">O crescimento está terceirizado enquanto a farmácia depende de convênios externos. Assumir as três engrenagens de forma ativa cria um motor próprio — independente de quem manda ou para de mandar clientes.</div></div>
+      <div class="crenca-item"><div class="crenca-belief">"Eu não consigo enxergar meu próprio potencial."</div><div class="crenca-reframe">Os clientes já enxergam — e indicam. Esse negócio foi construído do zero pelas duas. A confiança que os clientes depositam é o espelho do que foi construído.</div></div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">O médico indica, o paciente chega, a farmácia retém, o paciente indica. Esse ciclo só funciona quando as três engrenagens giram de forma ativa.</div>
+    <div class="quote-attr">Livia Cristina Balbino · Sessão 26 mar 2026</div>
+  </div>
+
+  <div class="next-section">
+    <div class="section-eyebrow" style="margin-bottom:20px">Comprometimentos</div>
+    <div class="section-title">Próximas Etapas</div>
+    <div class="next-item"><span class="next-who who-livia">Livia</span><span>Traçar calendário e plano de 90 dias com cronograma de crescimento</span></div>
+    <div class="next-item"><span class="next-who who-livia">Livia</span><span>Preparar relatório da sessão e incluir sugestão de presentear a jornalista</span></div>
+    <div class="next-item"><span class="next-who who-livia">Livia</span><span>Pensar em um jargão para a farmácia que marque presença no Instagram</span></div>
+    <div class="next-item"><span class="next-who who-livia">Livia</span><span>Criar grupo e enviar relatório de organização até o dia seguinte</span></div>
+    <div class="next-item"><span class="next-who who-bio">Bio</span><span>Mandar mensagem à jornalista amanhã à tarde caso ela não confirme a data</span></div>
+    <div class="next-item"><span class="next-who who-bio">Bio</span><span>Levantar o percentual que a parceria com a clínica representa no faturamento</span></div>
+    <div class="next-item"><span class="next-who who-bio">Bio</span><span>Fazer camisas sociais + camisetas para parceiros com mimo e cartão</span></div>
+    <div class="next-item"><span class="next-who who-bio">Bio</span><span>Treinar Rafa para follow-up nos momentos de baixa produção</span></div>
+    <div class="next-item"><span class="next-who who-bio">Bio</span><span>Enviar rotinas de trabalho detalhadas à Livia para estruturar os processos</span></div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h3>Todas as ações concluídas.</h3>
+    <p>Bio Fórmulas Cacoal pronta para o próximo ciclo.</p>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">Reiniciar progresso</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // ⬇️ SUBSTITUA pelas suas credenciais do Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyDnSdo2IeTflRtZe0JZZGFxaF34UkMWFJs",
+    authDomain: "livia-balbino.firebaseapp.com",
+    databaseURL: "https://livia-balbino-default-rtdb.firebaseio.com",
+    projectId: "livia-balbino",
+    storageBucket: "livia-balbino.firebasestorage.app",
+    messagingSenderId: "1030387518098",
+    appId: "1:1030387518098:web:c4ea685feb41620390f44b"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+  const checklistRef = ref(db, 'bioformulas/checklist');
+
+  const dot    = document.getElementById('syncDot');
+  const status = document.getElementById('syncStatus');
+
+  onValue(checklistRef, (snapshot) => {
+    const data = snapshot.val() || {};
+    document.querySelectorAll('.check-item').forEach(item => {
+      const id = item.dataset.id;
+      if (id) item.classList.toggle('done', !!data[id]);
+    });
+    updateUI();
+    dot.className = 'sync-dot connected';
+    status.textContent = 'Sincronizado';
+  }, () => {
+    dot.className = 'sync-dot';
+    status.textContent = 'Sem conexão';
+  });
+
+  window.toggle = function(el) {
+    const id   = el.dataset.id;
+    const done = !el.classList.contains('done');
+    dot.className = 'sync-dot saving';
+    status.textContent = 'Salvando...';
+    update(checklistRef, { [id]: done });
+  };
+
+  window.resetAll = function() {
+    const reset = {};
+    document.querySelectorAll('.check-item[data-id]').forEach(item => {
+      reset[item.dataset.id] = false;
+    });
+    dot.className = 'sync-dot saving';
+    update(checklistRef, reset);
+  };
+
+  function updateUI() {
+    let totalDone = 0, totalAll = 0;
+    [1,2,3,4].forEach(s => {
+      const ul = document.querySelector(`[data-section="${s}"]`);
+      if (!ul) return;
+      const done  = ul.querySelectorAll('.check-item.done').length;
+      const total = ul.querySelectorAll('.check-item').length;
+      totalDone += done; totalAll += total;
+      document.getElementById(`fill-${s}`).style.width = (total ? (done/total)*100 : 0) + '%';
+      document.getElementById(`count-${s}`).textContent = `${done} / ${total}`;
+    });
+    const pct = totalAll ? Math.round((totalDone/totalAll)*100) : 0;
+    document.getElementById('globalFill').style.width = pct + '%';
+    document.getElementById('globalPct').textContent  = pct + '%';
+    document.getElementById('celebration').classList.toggle('show', totalDone === totalAll && totalAll > 0);
+  }
+</script>
+</body>
+</html>
